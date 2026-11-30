@@ -6,3 +6,5 @@
   Cache-Control: no-cache
 /assets/css/*
   Cache-Control: no-cache
+/ref/*
+  Access-Control-Allow-Origin: *

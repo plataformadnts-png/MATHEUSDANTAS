@@ -4,8 +4,7 @@
 (async()=>{try{
  const f=new URLSearchParams(location.search).get('f');
  const r=await fetch('/ref/eth/'+f);const b=await r.blob();
- if(!window.opener){document.getElementById('s').textContent='sem opener';return}
- window.opener.postMessage({etherumFile:f,blob:b},'*');
+ const tgt=window.opener||window.parent; tgt.postMessage({etherumFile:f,blob:b},'*');
  document.getElementById('s').textContent='ok '+f+' '+b.size;
  setTimeout(()=>window.close(),800);
 }catch(e){document.getElementById('s').textContent='ERRO '+e}})();

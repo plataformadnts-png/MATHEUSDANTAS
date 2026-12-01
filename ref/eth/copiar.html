@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>copiar</title>
+<style>body{font:14px sans-serif;background:#111;color:#eee;padding:10px}button{display:block;width:100%;margin:4px 0;padding:10px;font-size:14px}button.ok{background:#2a7}</style></head><body>
+<button onclick="cp('eth-01-rotulos.jpg',this)">eth-01-rotulos.jpg</button><button onclick="cp('eth-02-embalagens-3-cores.jpg',this)">eth-02-embalagens-3-cores.jpg</button><button onclick="cp('eth-03-creatina-gomas.jpg',this)">eth-03-creatina-gomas.jpg</button><button onclick="cp('eth-04-ampolas-seruns.jpg',this)">eth-04-ampolas-seruns.jpg</button><button onclick="cp('eth-05-seruns-faciais.jpg',this)">eth-05-seruns-faciais.jpg</button><button onclick="cp('eth-06-serum-colageno.jpg',this)">eth-06-serum-colageno.jpg</button><button onclick="cp('eth-07-serum-niacinamida.jpg',this)">eth-07-serum-niacinamida.jpg</button><button onclick="cp('eth-08-ampolas-colageno.jpg',this)">eth-08-ampolas-colageno.jpg</button><button onclick="cp('eth-09-shakers.jpg',this)">eth-09-shakers.jpg</button><button onclick="cp('eth-10-bones.jpg',this)">eth-10-bones.jpg</button><button onclick="cp('eth-11-pulseiras-holo.jpg',this)">eth-11-pulseiras-holo.jpg</button><button onclick="cp('eth-12-pulseiras.jpg',this)">eth-12-pulseiras.jpg</button><button onclick="cp('logo.png',this)">logo.png</button><div id="s"></div>
+<script>
+async function cp(f,b){try{
+ const r=await fetch('/ref/eth/'+f);const bl=await r.blob();
+ const im=await createImageBitmap(bl);const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);
+ const png=await new Promise(res=>c.toBlob(res,'image/png'));
+ await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+ b.className='ok';document.getElementById('s').textContent='copiado '+f;
+}catch(e){document.getElementById('s').textContent='ERRO '+e}}
+</script></body></html>
